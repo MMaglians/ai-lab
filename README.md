@@ -111,6 +111,27 @@ Strumenti statistici riusabili per i report di valutazione dei progetti, applica
 ### Limiti
 - Campioni piccoli (20–48 voci) e un solo valutatore umano.
 
+## Settimana 10: fine-tuning del router con LoRA
+Confronto, nel notebook `notebooks/eval_report.ipynb`, dei tre router di [nihongo-agent](https://github.com/MMaglians/nihongo-agent) sullo stesso test congelato di 58 messaggi e con lo stesso prompt. Le predizioni vengono da `nihongo-agent/finetune/results/`; addestramento e decisione sono descritti nel README e nel `DECISIONS.md` (punti 31–35) di quel repository.
+
+### Risultati
+| Metrica | Qwen3-0.6B base | + LoRA | Gemini 3.5 Flash-Lite |
+|---|---|---|---|
+| Accuratezza della rotta (IC 95%) | 16/58 (0,18–0,40) | 53/58 (0,81–0,96) | 55/58 (0,86–0,98) |
+| JSON valido | 45/58 | 58/58 | 58/58 |
+| Latenza mediana | 547 ms (T4) | 772 ms fuso (T4) | 1.034 ms (rete) |
+| Costo ogni 1.000 richieste | 0,071 $ | 0,093 $ fuso | 0,098 $ |
+
+McNemar esatto: LoRA contro base p < 0,0001; LoRA contro Gemini p = 0,63, differenza −0,03 (−0,10; +0,03).
+
+### Cosa ho imparato
+- Il fine-tuning ha insegnato formato e regola (+0,64 sul modello base), ma con lo stesso prompt Gemini è allo stesso livello: la differenza non è rilevabile su 58 messaggi.
+- La decisione dipende dal costo: una T4 sempre accesa costa circa 255 $ al mese e va in pareggio con Gemini a circa 2,6 milioni di richieste al mese. Gemini resta.
+
+### Limiti
+- 58 messaggi non escludono che LoRA sia fino a 10 punti peggiore di Gemini.
+- Le latenze vengono da sessioni Colab diverse e il base non è stato rimisurato con il modello fuso: sono indicative.
+
 
 ## Come riprodurre
 ### Settimana 1: Notebook su Colab
@@ -135,6 +156,8 @@ cartella/
 3. Apri il notebook in VS Code, scegli il kernel `.venv` di `ai-lab` ed esegui tutte le celle. Non serve nessuna chiave API.
 
 La prima cella deve stampare `True True`; se stampa `False`, uno dei due repository non è nella posizione giusta.
+
+Lo stesso vale per la sezione della settimana 10, che legge le predizioni da `nihongo-agent/finetune/results/`.
 
 ## Struttura
 - `notebooks/`: notebook della settimana 1 (`01_llm_sotto_il_cofano.ipynb`) e report di valutazione della settimana 7 (`eval_report.ipynb`).
