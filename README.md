@@ -132,6 +132,21 @@ McNemar esatto: LoRA contro base p < 0,0001; LoRA contro Gemini p = 0,63, differ
 - 58 messaggi non escludono che LoRA sia fino a 10 punti peggiore di Gemini.
 - Le latenze vengono da sessioni Colab diverse e il base non è stato rimisurato con il modello fuso: sono indicative.
 
+## Settimana 11: report di portfolio
+`notebooks/eval_report.ipynb` ora copre i quattro progetti. Lettura dei risultati in `portfolio_eval.py`.
+
+### Risultati
+| Progetto | Metrica | Risultato | IC 95% (Wilson) |
+|---|---|---|---|
+| invoice-extractor | record perfetti (v2) | 40/40 | 0.91–1.00 |
+| AI-act-QA | hit@3, ricerca semantica | 30/30 | 0.89–1.00 |
+| nihongo-agent | risposte corrette (v1) | 25/28 | 0.73–0.96 |
+| nl-sql-agent | query corrette | 20/20 | 0.84–1.00 |
+| nl-sql-agent | astensione sulle impossibili | 4/5 | 0.38–0.96 |
+
+### Limiti
+Campioni piccoli (da 5 a 40 casi), metriche diverse e non confrontabili tra progetti. Le fatture e i dati sanitari sono sintetici.
+
 
 ## Come riprodurre
 ### Settimana 1: Notebook su Colab
@@ -147,11 +162,13 @@ Gli script locali (`api_demo.py`, `gemini_demo.py`) usano un file `.env` con la 
 ```text
 cartella/
 ├── ai-lab/
+├── invoice-extractor/
+├── AI-act-QA/
 ├── nl-sql-agent/
 └── nihongo-agent/
 ```
 
-1. Dalla cartella che contiene `ai-lab`: `git clone https://github.com/MMaglians/nl-sql-agent` e `git clone https://github.com/MMaglians/nihongo-agent`.
+1. Dalla cartella che contiene `ai-lab`: `git clone https://github.com/MMaglians/invoice-extractor`, `git clone https://github.com/MMaglians/AI-act-QA`, `git clone https://github.com/MMaglians/nihongo-agent` e `git clone https://github.com/MMaglians/nl-sql-agent`.
 2. In `ai-lab`: `uv sync`.
 3. Apri il notebook in VS Code, scegli il kernel `.venv` di `ai-lab` ed esegui tutte le celle. Non serve nessuna chiave API.
 
